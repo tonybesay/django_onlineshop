@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} - Online Shop{% endblock %}
+{% block content %}
+  <div class="row g-4">
+    <div class="col-md-6">
+      {% if product.image %}<img src="{{ product.image.url }}" class="img-fluid" alt="{{ product.name }}">{% endif %}
+    </div>
+    <div class="col-md-6">
+      <h1>{{ product.name }}</h1>
+      <p class="text-muted">{{ product.category.name }}</p>
+      <p>{{ product.description }}</p>
+      <p class="fs-4 fw-bold">{{ product.price }} €</p>
+      {% if product.stock > 0 %}
+      <a
+        href="{% url 'orders:add_to_cart' product.id %}"
+        data-url="{% url 'orders:add_to_cart' product.id %}"
+        class="btn btn-success js-add-to-cart"
+      >
+        Añadir al carrito
+      </a>
+      {% else %}
+        <span class="badge bg-secondary">Agotado</span>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "../general/layout-base.html" %}
+
+
+{% block head_title %}Página de Login{% endblock head_title %}
+
+{% block page_content %}
+    <h1>Login</h1>
+    <form action="" method="POST">
+        {% csrf_token %}
+        {{form}}
+        <button>Iniciar Sesión</button>
+    </form> 
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Información Legal - Online Shop{% endblock %}
+{% block content %}
+<section class="py-4">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <h1 class="mb-4 text-center">Información Legal</h1>
+        <p class="text-muted text-center mb-5">
+          Esta página contiene los términos y condiciones generales de uso, política de privacidad y aviso legal de OnlineShop.
+        </p>
+
+        <h4 class="mb-3">1. Identificación del Titular</h4>
+        <p>
+          En cumplimiento con lo establecido en la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSI‑CE), se informa de los siguientes datos:
+        </p>
+        <ul>
+          <li><strong>Titular:</strong></li>
+          <li><strong>NIF:</strong> </li>
+          <li><strong>Domicilio:</strong></li>
+          <li><strong>Correo electrónico:</strong></li>
+          <li><strong>Teléfono:</strong></li>
+        </ul>
+
+        <h4 class="mt-5 mb-3">2. Objeto</h4>
+        <p>
+          El presente aviso legal regula el uso del sitio web <strong>www.onlineshop.com</strong> (en adelante, “el sitio web”) que OnlineShop S.L. pone a disposición de los usuarios de Internet.
+        </p>
+
+        <h4 class="mt-5 mb-3">3. Condiciones de Uso</h4>
+        <p>
+          El acceso y utilización del sitio web atribuye la condición de usuario, quien acepta, desde dicho acceso y uso, las presentes condiciones de uso. El usuario se compromete a hacer un uso adecuado de los contenidos y servicios y a no emplearlos para actividades ilícitas, contrarias a la buena fe o al orden público.
+        </p>
+
+        <h4 class="mt-5 mb-3">4. Propiedad Intelectual e Industrial</h4>
+        <p>
+          Todos los contenidos del sitio web (textos, fotografías, gráficos, imágenes, iconos, tecnología, software, diseño gráfico, código fuente, etc.) son propiedad exclusiva de OnlineShop S.L. o de terceros, sin que puedan entenderse cedidos al usuario ninguno de los derechos de explotación sobre los mismos.
+        </p>
+
+        <h4 class="mt-5 mb-3">5. Política de Privacidad</h4>
+        <p>
+          OnlineShop S.L. garantiza la confidencialidad de los datos personales proporcionados por los usuarios y su tratamiento de acuerdo con la legislación vigente sobre protección de datos personales (Reglamento (UE) 2016/679, Ley Orgánica 3/2018).
+        </p>
+        <p>
+          Los datos personales recabados a través de los formularios del sitio web serán utilizados exclusivamente para gestionar las solicitudes de los usuarios y enviarles información relacionada con la empresa, nunca cedidos a terceros sin consentimiento previo.
+        </p>
+
+        <h4 class="mt-5 mb-3">6. Política de Cookies</h4>
+        <p>
+          Este sitio web utiliza cookies propias y de terceros con la finalidad de mejorar la experiencia del usuario. El usuario puede configurar su navegador para rechazar el uso de cookies, sin que ello impida el acceso a los contenidos del sitio web.
+        </p>
+
+        <h4 class="mt-5 mb-3">7. Legislación Aplicable y Jurisdicción</h4>
+        <p>
+          La relación entre OnlineShop S.L. y el usuario se regirá por la normativa española vigente y cualquier controversia se someterá a los Juzgados y Tribunales de la ciudad de Madrid, salvo disposición legal en contrario.
+        </p>
+
+        <p class="mt-5 text-muted small text-center">Última actualización: {{ now|date:'F Y' }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

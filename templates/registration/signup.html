@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% load form_tags %}
+
+{% block title %}Registro - Online Shop{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <h1 class="mb-3">Crear cuenta</h1>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="mb-3">
+          <label class="form-label">Usuario</label>
+          {{ form.username|add_class:"form-control" }}
+          {{ form.username.errors }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          {{ form.email|add_class:"form-control" }}
+          {{ form.email.errors }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Contraseña</label>
+          {{ form.password1|add_class:"form-control" }}
+          {{ form.password1.errors }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Repite la contraseña</label>
+          {{ form.password2|add_class:"form-control" }}
+          {{ form.password2.errors }}
+        </div>
+        <button class="btn btn-success">Registrarme</button>
+      </form>
+      <hr>
+      <p>¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión</a></p>
+    </div>
+  </div>
+{% endblock %}

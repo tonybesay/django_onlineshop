@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}OnlineShop — Moda y Estilo{% endblock %}
+{% block content %}
+<section class="py-5 border-bottom text-center text-white position-relative"
+         style="background: linear-gradient(rgba(13, 110, 253, 0.7), rgba(102, 16, 242, 0.7)),
+                 url('{% static "img/hero.jpg" %}') center/cover no-repeat;">
+  <div class="container py-5 position-relative" style="z-index: 2;">
+    <h1 class="display-5 fw-semibold mb-3">Descubre la nueva colección</h1>
+    <p class="lead text-light mb-4">
+      Ropa moderna, cómoda y sostenible. Inspírate con las últimas tendencias.
+    </p>
+    <a href="{% url 'catalog:product_list' %}" class="btn btn-light btn-lg fw-semibold">
+      Ver catálogo completo
+    </a>
+  </div>
+</section>
+
+<section class="container py-5">
+  <h2 class="h4 fw-semibold mb-4 text-center text-uppercase">Categorías destacadas</h2>
+  <div class="row g-4">
+    {% for c in categories %}
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="{% url 'catalog:product_list' %}?category={{ c.slug }}" class="text-decoration-none">
+          <div class="card border-0 shadow-sm h-100 text-center">
+            <div class="ratio ratio-1x1 bg-light d-flex align-items-center justify-content-center">
+              
+            {% if c.image %}
+                <img src="{{ c.image.url }}" alt="{{ c.name }}" class="category-image">
+            {% else %}
+                <i class="bi bi-bag fs-1 text-secondary"></i>
+            {% endif %}
+            </div>
+            <div class="card-body">
+              <h6 class="card-title text-dark">{{ c.name }}</h6>
+            </div>
+          </div>
+        </a>
+      </div>
+    {% empty %}
+      <p class="text-muted text-center">Aún no hay categorías disponibles.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,187 @@
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script> // Flash helper (alert Bootstrap temporal)
+  function showFlash(message, level) {
+    try {
+      let container = document.getElementById('js-flash-container');
+      if (!container) {
+        // Intenta crear el contenedor dentro del <main> si no existe
+        const main = document.querySelector('main.container') || document.body;
+        container = document.createElement('div');
+        container.id = 'js-flash-container';
+        main.prepend(container);
+      }
+      const alert = document.createElement('div');
+      const cls = level === 'success' ? 'alert-success' :
+                  level === 'info' ? 'alert-info' :
+                  level === 'warning' ? 'alert-warning' : 'alert-secondary';
+      alert.className = `alert ${cls}`;
+      alert.textContent = message;
+      container.appendChild(alert);
+      setTimeout(() => {
+        alert.remove();
+      }, 2500);
+    } catch (e) { console.error(e); }
+  }
+
+ // Actualizar num items carrito
+    // --- Helper CSRF (de docs Django) ---
+    function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+    }
+    const csrftoken = getCookie('csrftoken');
+
+    // --- Actualiza visualmente el contador ---
+    function updateCartBadge(newCount) {
+    const badge = document.getElementById('cart-count-badge');
+    if (!badge) return;
+    const n = parseInt(newCount, 10);
+    const safe = isNaN(n) ? 0 : n;
+    badge.textContent = safe;
+    if (safe > 0) {
+      badge.classList.remove('d-none');
+    } else {
+      badge.classList.add('d-none');
+    }
+    }
+    function updateCartTotal(totalStr) {
+      try {
+        if (totalStr === undefined || totalStr === null) return;
+        const totalEl = document.getElementById('cart-total-amount');
+        if (totalEl) {
+          const trimmed = ('' + totalStr).trim();
+          totalEl.textContent = trimmed.endsWith('€') ? trimmed : `${trimmed} €`;
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    function computeCartUnitsFromDOM() {
+      try {
+        const qtyEls = document.querySelectorAll('.js-line-qty');
+        let total = 0;
+        qtyEls.forEach(el => {
+          const n = parseInt((el.textContent || '').trim(), 10);
+          if (!isNaN(n)) total += n;
+        });
+        return total;
+      } catch (e) { console.error(e); return null; }
+    }
+
+    function updateCartLine(productId, qty, subtotalStr) {
+      try {
+        if (!productId) return;
+        // Actualizar cantidad
+        const qtyEl = document.querySelector(`.js-line-qty[data-product-id="${productId}"]`);
+        if (qtyEl && (qty !== undefined && qty !== null)) {
+          qtyEl.textContent = qty;
+        }
+        // Actualizar subtotal
+        const subEl = document.querySelector(`.js-line-subtotal[data-product-id="${productId}"]`);
+        if (subEl && subtotalStr !== undefined && subtotalStr !== null) {
+          const trimmed = ('' + subtotalStr).trim();
+          subEl.textContent = trimmed.endsWith('€') ? trimmed : `${trimmed} €`;
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    // --- POST helper con manejo de redirección a login ---
+    async function postJSON(url) {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'X-CSRFToken': csrftoken || '',
+          'Accept': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        redirect: 'follow'
+      });
+
+      // 1) Si se siguió una redirección (p. ej., @login_required nos llevó a /login/)
+      if (res.redirected) {
+        const loginUrl = res.url || "{% url 'login' %}";
+        const next = encodeURIComponent(window.location.pathname + window.location.search);
+        window.location.href = loginUrl.includes('next=') ? loginUrl : `${loginUrl}${loginUrl.includes('?') ? '&' : '?'}next=${next}`;
+        throw new Error('Redirected to login');
+      }
+
+      // 2) Si obtenemos 401/403, también mandamos a login
+      if (res.status === 401 || res.status === 403) {
+        const loginUrl = "{% url 'login' %}";
+        const next = encodeURIComponent(window.location.pathname + window.location.search);
+        window.location.href = `${loginUrl}?next=${next}`;
+        throw new Error('Unauthorized; redirecting to login');
+      }
+
+      // 3) Si la respuesta no es JSON (p. ej., HTML del login), redirigimos igualmente
+      const ctype = res.headers.get('Content-Type') || '';
+      if (!ctype.includes('application/json')) {
+        const loginUrl = "{% url 'login' %}";
+        const next = encodeURIComponent(window.location.pathname + window.location.search);
+        window.location.href = `${loginUrl}?next=${next}`;
+        throw new Error('Non-JSON response; likely login page');
+      }
+
+      return res.json();
+    }
+
+    // Delegación de eventos (funciona en toda la app)
+    document.addEventListener('click', async (ev) => {
+    const addBtn = ev.target.closest('.js-add-to-cart');
+    if (addBtn) {
+        ev.preventDefault();
+        try {
+        const data = await postJSON(addBtn.dataset.url);
+        if (data?.ok) updateCartBadge(data.cart_count);
+        if (data?.cart_total !== undefined) updateCartTotal(data.cart_total);
+        // Fallback: recalcular unidades SOLO si estamos en la página del carrito y no vino cart_count
+        const isCartPage = !!document.getElementById('cart-tbody');
+        if (isCartPage && (data?.cart_count === undefined || data?.cart_count === null)) {
+          const domUnits = computeCartUnitsFromDOM();
+          if (typeof domUnits === 'number') updateCartBadge(domUnits);
+        }
+        if (data?.product_id !== undefined && data?.line_quantity !== undefined) {
+          updateCartLine(data.product_id, data.line_quantity, data.line_subtotal);
+        }
+        if (data?.message) showFlash(data.message, data.level || 'info');
+        } catch (e) { console.error(e); }
+        return;
+    }
+
+    const rmBtn = ev.target.closest('.js-remove-from-cart');
+    if (rmBtn) {
+        ev.preventDefault();
+        try {
+        const data = await postJSON(rmBtn.dataset.url);
+        if (data?.ok) updateCartBadge(data.cart_count);
+        if (data?.cart_total !== undefined) updateCartTotal(data.cart_total);
+        if (data?.message) showFlash(data.message, data.level || 'info');
+        if (data?.product_id !== undefined) {
+          if (data?.removed) {
+            // eliminar la fila completa
+            const row = document.querySelector(`tr[data-product-id="${data.product_id}"]`);
+            if (row) row.remove();
+            // mostrar estado vacío si no quedan filas
+            const tbody = document.getElementById('cart-tbody');
+            if (tbody && tbody.rows.length === 0) {
+              const wrapper = document.getElementById('cart-table-wrapper');
+              if (wrapper) {
+                wrapper.outerHTML = '<p>Tu carrito está vacío.</p>';
+              }
+            }
+          } else {
+            // actualizar cantidad y subtotal de la línea
+            updateCartLine(data.product_id, data.line_quantity, data.line_subtotal);
+          }
+        }
+        // Fallback: recalcular unidades SOLO si estamos en la página del carrito y no vino cart_count
+        const isCartPage = !!document.getElementById('cart-tbody');
+        if (isCartPage && (data?.cart_count === undefined || data?.cart_count === null)) {
+          const domUnits = computeCartUnitsFromDOM();
+          if (typeof domUnits === 'number') updateCartBadge(domUnits);
+        }
+        } catch (e) { console.error(e); }
+        return;
+    }
+    });
+</script>

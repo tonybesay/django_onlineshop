@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Contacto - Online Shop{% endblock %}
+{% block content %}
+<section class="py-4">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h1 class="mb-3 text-center">Contáctanos</h1>
+        <p class="text-center text-muted mb-4">
+          ¿Tienes preguntas sobre tus pedidos, productos o colaboración? Envíanos un mensaje y te responderemos lo antes posible.
+        </p>
+
+        <form method="post" class="card shadow-sm border-0 p-4">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="id_name" class="form-label">Tu nombre</label>
+            <input id="id_name" name="name" type="text" class="form-control" placeholder="Escribe tu nombre completo" required>
+          </div>
+          <div class="mb-3">
+            <label for="id_email" class="form-label">Correo electrónico</label>
+            <input id="id_email" name="email" type="email" class="form-control" placeholder="tucorreo@ejemplo.com" required>
+          </div>
+          <div class="mb-3">
+            <label for="id_subject" class="form-label">Asunto</label>
+            <input id="id_subject" name="subject" type="text" class="form-control" placeholder="Motivo de tu mensaje" required>
+          </div>
+          <div class="mb-3">
+            <label for="id_message" class="form-label">Mensaje</label>
+            <textarea id="id_message" name="message" rows="6" class="form-control" placeholder="Escribe tu mensaje..." required></textarea>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-lg">
+              <i class="bi bi-send"></i> Enviar mensaje
+            </button>
+          </div>
+        </form>
+
+        <div class="mt-5 text-center">
+          <h5 class="text-muted">También puedes contactarnos en:</h5>
+          <p class="mb-1">
+            <i class="bi bi-envelope text-primary"></i> 
+          </p>
+          <p>
+            <i class="bi bi-telephone text-primary"></i>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

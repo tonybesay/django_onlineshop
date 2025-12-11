@@ -1,0 +1,10 @@
+<footer class="bg-light border-top py-4 mt-5">
+  <div class="container text-center">
+    <div class="d-flex flex-column flex-md-row justify-content-center align-items-center gap-3 mb-2">
+      <a class="text-decoration-none text-secondary" href="{% url 'core:contact' %}">Contacto</a>
+      <span class="text-muted d-none d-md-inline">|</span>
+      <a class="text-decoration-none text-secondary" href="{% url 'core:legal' %}">Legal</a>
+    </div>
+    <p class="text-muted small mb-0">© {{ now|date:'Y' }} OnlineShop — Creado por Tony Mendoza</p>
+  </div>
+</footer>
