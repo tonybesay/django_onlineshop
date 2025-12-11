@@ -16,7 +16,7 @@ db.sqlite3-journal
 # media: son los archivos que suben los usuarios (imágenes de productos)
 # Normalmente NO se versionan porque pueden pesar gigas.
 # Si quieres subir las imágenes iniciales que creamos, puedes comentar la línea de abajo con un #
-#media/
+media/
 
 # --- Entornos Virtuales ---
 # Nombres comunes para la carpeta del entorno virtual
