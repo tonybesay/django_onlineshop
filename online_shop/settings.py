@@ -114,9 +114,10 @@ STATIC_URL = "static/"
 # Esta carpeta se creará automáticamente en el servidor
 STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 # Si tienes archivos estáticos propios en una carpeta 'static' en la raíz:
-STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'static'),
-]
+STATICFILES_DIRS = []
+static_dir = BASE_DIR / "static"
+if static_dir.exists():
+    STATICFILES_DIRS.append(str(static_dir))
 
 # Archivos subidos por usuarios
 MEDIA_URL = '/media/'
